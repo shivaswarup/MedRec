@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* === MAITRI-SYNC ULTRA-MINIMAL DESIGN SYSTEM === */
+:root {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f2ed;
+  --bg-accent-tint: #e8f2ef;
+  --rule-strong: #dfddd5;
+  --ink-primary: #141615;
+  --ink-secondary: #3f4541;
+  --ink-muted: #626965;
+  --accent-primary: #0f5c4d;
+  --accent-primary-hover: #0b473b;
+  --accent-primary-ink: #ffffff;
+  --accent-secondary: #0f5c4d;
+  --accent-signal: #0f5c4d;
+
+  /* Aliases used by minimal components */
+  --ms-bg: var(--bg-canvas);
+  --ms-surface: var(--bg-surface);
+  --ms-subtle: var(--bg-subtle);
+  --ms-border: var(--rule-strong);
+  --ms-ink: var(--ink-primary);
+  --ms-muted: var(--ink-muted);
+  --ms-accent: var(--accent-primary);
+  --ms-accent-hover: var(--accent-primary-hover);
+  --ms-accent-ink: #0f5c4d;
+  --ms-input-bg: #ffffff;
+  --ms-placeholder: #7a807c;
+  color-scheme: light;
+}
+
+html.dark,
+.dark,
+[data-theme="dark"] {
+  --bg-canvas: #0f1110;
+  --bg-surface: #171a18;
+  --bg-subtle: #202522;
+  --bg-accent-tint: #192d27;
+  --rule-strong: #2d3430;
+  --ink-primary: #f2f4f2;
+  --ink-secondary: #c9d1cc;
+  --ink-muted: #98a29c;
+  --accent-primary: #1d7a63;
+  --accent-primary-hover: #166350;
+  --accent-primary-ink: #ffffff;
+  --accent-secondary: #64d4b6;
+  --accent-signal: #64d4b6;
+
+  --ms-bg: var(--bg-canvas);
+  --ms-surface: var(--bg-surface);
+  --ms-subtle: var(--bg-subtle);
+  --ms-border: var(--rule-strong);
+  --ms-ink: var(--ink-primary);
+  --ms-muted: var(--ink-muted);
+  --ms-accent: var(--accent-primary);
+  --ms-accent-hover: var(--accent-primary-hover);
+  --ms-accent-ink: #64d4b6;
+  --ms-input-bg: #121514;
+  --ms-placeholder: #828c86;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas) !important;
+  background-image: none !important;
+  color: var(--ink-primary) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Flat surfaces & cards */
+.card,
+.glass,
+.panel,
+.horizon-hero {
+  background: var(--bg-surface) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-radius: 10px !important;
+}
+
+/* Primary & secondary buttons */
+.btn-primary {
+  background: var(--accent-primary) !important;
+  color: var(--accent-primary-ink) !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  min-height: 44px;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  transition: background-color 120ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover) !important;
+}
+
+.btn-glass {
+  background: var(--bg-surface) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-radius: 8px !important;
+  min-height: 42px;
+  font-weight: 600 !important;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn-glass:hover {
+  background: var(--bg-subtle) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+/* Clean form controls */
+label {
+  font-family: inherit !important;
+  letter-spacing: 0 !important;
+  color: var(--ink-primary) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  min-height: 44px;
+  background-color: var(--ms-input-bg) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  -webkit-text-fill-color: var(--ink-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ms-placeholder) !important;
+  opacity: 1 !important;
+}
+
+select option {
+  background-color: var(--bg-surface) !important;
+  color: var(--ink-primary) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: 1px;
+  border-color: var(--accent-primary) !important;
+}
+
+/* Neutralize leftover electric-blue utilities */
+.border-blue-200,
+.border-blue-300,
+.border-blue-400,
+.border-blue-500,
+.border-blue-600,
+.border-indigo-200,
+.border-indigo-300,
+.border-indigo-500 {
+  border-color: var(--rule-strong) !important;
+}
+
+.bg-blue-600,
+.bg-blue-500,
+.bg-indigo-600 {
+  background-color: var(--accent-primary) !important;
+  color: #ffffff !important;
+}
+
+.text-blue-600,
+.text-blue-500,
+.text-indigo-600 {
+  color: var(--ms-accent-ink) !important;
+}
+
+.bg-blue-50,
+.bg-sky-50,
+.bg-indigo-50 {
+  background-color: var(--bg-subtle) !important;
+}
+
+/* Dark-mode safety net for any hardcoded Tailwind light classes */
+.dark main,
+[data-theme="dark"] main {
+  background-color: var(--bg-canvas) !important;
+  color: var(--ink-primary) !important;
+}
+
+.dark .bg-white,
+[data-theme="dark"] .bg-white {
+  background-color: var(--bg-surface) !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-gray-50,
+.dark .bg-gray-100,
+.dark .bg-zinc-50,
+.dark .bg-teal-50,
+.dark .bg-emerald-50,
+.dark .bg-\[\#F6F8F7\],
+.dark .bg-\[\#f6f4ee\],
+.dark .bg-\[\#f3f2ed\],
+.dark .bg-\[\#EAF3F4\],
+.dark .bg-\[\#e8f2ef\],
+[data-theme="dark"] .bg-slate-50,
+[data-theme="dark"] .bg-slate-100,
+[data-theme="dark"] .bg-gray-50,
+[data-theme="dark"] .bg-gray-100 {
+  background-color: var(--bg-subtle) !important;
+}
+
+.dark .text-black,
+.dark .text-slate-950,
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-zinc-900,
+.dark .text-zinc-800,
+[data-theme="dark"] .text-black,
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .text-slate-800,
+[data-theme="dark"] .text-slate-700,
+[data-theme="dark"] .text-gray-900,
+[data-theme="dark"] .text-gray-800 {
+  color: var(--ink-primary) !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400,
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-zinc-500,
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-500,
+[data-theme="dark"] .text-gray-600,
+[data-theme="dark"] .text-gray-500 {
+  color: var(--ink-muted) !important;
+}
+
+.dark .border-white,
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-gray-200,
+.dark .border-gray-300,
+[data-theme="dark"] .border-white,
+[data-theme="dark"] .border-slate-200,
+[data-theme="dark"] .border-slate-300 {
+  border-color: var(--rule-strong) !important;
+}
+
+.dark table,
+.dark th,
+.dark td,
+[data-theme="dark"] table,
+[data-theme="dark"] th,
+[data-theme="dark"] td {
+  color: var(--ink-primary) !important;
+  border-color: var(--rule-strong) !important;
+}
+
+.dark svg text,
+[data-theme="dark"] svg text {
+  fill: var(--ink-muted) !important;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 4px;
+}
